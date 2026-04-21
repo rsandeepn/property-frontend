@@ -1,0 +1,154 @@
+<div class="pending-agents">
+  <div class="page-hero d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+    <div>
+      <span class="eyebrow">Agent approvals</span>
+      <h1 class="h2 mb-2">Pending Agents Review</h1>
+      <p class="text-muted mb-0">Approve or reject newly registered agents.</p>
+    </div>
+
+    <button
+      class="btn btn-outline-primary align-self-start align-self-lg-center"
+      (click)="loadPendingAgents()"
+    >
+      Refresh
+    </button>
+  </div>
+
+  @if (successMessage()) {
+    <div class="alert alert-success">{{ successMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="surface text-center py-5">
+      <div class="spinner-border" role="status"></div>
+      <div class="text-muted mt-3">Loading pending agents...</div>
+    </div>
+  }
+
+  @if (!loading() && errorMessage() && !showReviewModal()) {
+    <div class="alert alert-danger">{{ errorMessage() }}</div>
+  }
+
+  @if (!loading() && agents().length === 0) {
+    <div class="surface text-center py-5">
+      <h2 class="h5 mb-2">No pending agents</h2>
+      <p class="text-muted mb-0">New agent applications will appear here for review.</p>
+    </div>
+  }
+
+  @if (!loading() && agents().length > 0) {
+    <div class="card table-card">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div>
+          <h2 class="h5 mb-1">Applications</h2>
+          <div class="text-muted small">{{ agents().length }} pending</div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Contact</th>
+              <th>KYC</th>
+              <th>Approved</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (agent of agents(); track agent.id) {
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ agent.fullName }}</div>
+                  <div class="text-muted small">ID {{ agent.id }}</div>
+                </td>
+                <td>
+                  <div>{{ agent.phone }}</div>
+                  <div class="text-muted small">{{ agent.email }}</div>
+                </td>
+                <td>
+                  <span class="badge bg-warning text-dark">{{ agent.kycStatus }}</span>
+                </td>
+                <td>
+                  <span class="badge" [class.bg-success]="agent.approved" [class.bg-secondary]="!agent.approved">
+                    {{ agent.approved ? 'Yes' : 'No' }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <div class="d-flex justify-content-end gap-2">
+                    <button
+                      class="btn btn-sm btn-success"
+                      (click)="openReviewModal(agent, 'APPROVE')"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      (click)="openReviewModal(agent, 'REJECT')"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+
+@if (showReviewModal() && selectedAgent(); as selectedAgent) {
+  <div class="modal-backdrop show" (click)="closeReviewModal()"></div>
+
+  <div class="modal d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5">
+            {{ reviewForm.action === 'APPROVE' ? 'Approve Agent' : 'Reject Agent' }}
+          </h2>
+          <button type="button" class="btn-close" (click)="closeReviewModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          @if (errorMessage()) {
+            <div class="alert alert-danger">{{ errorMessage() }}</div>
+          }
+
+          <div class="agent-summary mb-3">
+            <div class="fw-semibold">{{ selectedAgent.fullName }}</div>
+            <div class="text-muted small">{{ selectedAgent.phone }} · {{ selectedAgent.email }}</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Action</label>
+            <select class="form-select" [(ngModel)]="reviewForm.action">
+              <option value="APPROVE">Approve</option>
+              <option value="REJECT">Reject</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Remarks</label>
+            <textarea
+              class="form-control"
+              rows="4"
+              [(ngModel)]="reviewForm.remarks"
+              placeholder="Enter review remarks"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" (click)="closeReviewModal()">Cancel</button>
+          <button class="btn btn-primary" [disabled]="actionLoading()" (click)="submitReview()">
+            {{ actionLoading() ? 'Submitting...' : 'Submit Review' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

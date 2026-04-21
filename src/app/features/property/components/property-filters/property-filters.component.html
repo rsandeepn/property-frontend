@@ -1,0 +1,96 @@
+<div class="card filter-card">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Filters</h2>
+
+    <form [formGroup]="filterForm">
+      <div class="mb-3">
+        <label class="form-label">Keyword</label>
+        <input
+          class="form-control"
+          formControlName="keyword"
+          placeholder="Search title, layout, plot..."
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">District</label>
+        <input class="form-control" formControlName="district" placeholder="Enter district" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select class="form-select" formControlName="category">
+          <option value="">All</option>
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" formControlName="propertyStatus">
+          <option value="">All</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Verification Stage</label>
+        <select class="form-select" formControlName="verificationStage">
+          <option value="">All</option>
+          @for (stage of verificationStages; track stage) {
+            <option [value]="stage">{{ stage }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">Min Price</label>
+          <input type="number" class="form-control" formControlName="minPrice" />
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">Max Price</label>
+          <input type="number" class="form-control" formControlName="maxPrice" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">Min Land Size</label>
+          <input type="number" class="form-control" formControlName="minLandSize" />
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">Max Land Size</label>
+          <input type="number" class="form-control" formControlName="maxLandSize" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">Sort By</label>
+          <select class="form-select" formControlName="sortBy">
+            <option value="price">Price</option>
+            <option value="landSize">Land Size</option>
+            <option value="title">Title</option>
+          </select>
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">Direction</label>
+          <select class="form-select" formControlName="sortDirection">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="button" class="btn btn-primary" (click)="onSearch()">Apply Filters</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="onReset()">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>

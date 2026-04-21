@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.page-hero,
+.surface {
+  background: var(--pm-surface);
+  border: 1px solid var(--pm-border);
+  border-radius: 8px;
+  box-shadow: var(--pm-shadow);
+  padding: 1.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: var(--pm-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.total-pill {
+  padding: 0.55rem 0.85rem;
+  color: var(--pm-primary);
+  background: rgba(15, 118, 110, 0.1);
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 999px;
+  font-weight: 800;
+}

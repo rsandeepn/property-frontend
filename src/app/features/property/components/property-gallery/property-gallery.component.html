@@ -1,0 +1,21 @@
+@if (activeImages.length > 0) {
+  <div class="gallery-wrapper">
+    <div class="main-image mb-3">
+      <img [src]="selectedMediaUrl" alt="Property image" class="img-fluid rounded w-100" />
+    </div>
+
+    <div class="thumbnail-row">
+      @for (item of activeImages; track item.id) {
+        <img
+          [src]="item.mediaUrl"
+          alt="Thumbnail"
+          class="thumbnail"
+          [class.selected]="item.mediaUrl === selectedMediaUrl"
+          (click)="selectImage(item.mediaUrl)"
+        />
+      }
+    </div>
+  </div>
+} @else {
+  <div class="alert alert-secondary">No property images available.</div>
+}

@@ -1,0 +1,48 @@
+.pm-navbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--pm-border);
+  backdrop-filter: blur(12px);
+}
+
+.navbar-brand {
+  color: var(--pm-ink);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--pm-primary);
+  font-size: 0.82rem;
+}
+
+.nav-link {
+  color: var(--pm-muted);
+  border-radius: 8px;
+  font-weight: 600;
+  padding-inline: 0.85rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--pm-primary);
+  background: rgba(15, 118, 110, 0.1);
+}
+
+.user-pill {
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.75rem;
+  color: var(--pm-muted);
+  background: #f3f6fa;
+  border: 1px solid var(--pm-border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

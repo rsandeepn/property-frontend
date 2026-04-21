@@ -1,0 +1,75 @@
+<div class="container py-4">
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border" role="status"></div>
+    </div>
+  }
+
+  @if (!loading() && errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!loading() && property(); as property) {
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <app-property-gallery [media]="property.media"></app-property-gallery>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card detail-card">
+          <div class="card-body">
+            <div class="mb-2">
+              <span class="badge bg-primary me-2">{{ property.category }}</span>
+              <span class="badge bg-success me-2">{{ property.propertyStatus }}</span>
+              <span class="badge bg-secondary">{{ property.verificationStage }}</span>
+            </div>
+
+            <h2>{{ property.title }}</h2>
+
+            <p class="text-muted">
+              {{ property.district | titlecase }}
+            </p>
+
+            <h3 class="price mb-3">
+              {{ property.price | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </h3>
+
+            <p><strong>Land Size:</strong> {{ property.landSize }}</p>
+            <p><strong>Property Code:</strong> {{ property.propertyCode }}</p>
+
+            @if (property.surveyNumber) {
+              <p><strong>Survey Number:</strong> {{ property.surveyNumber }}</p>
+            }
+
+            @if (property.layoutName) {
+              <p><strong>Layout Name:</strong> {{ property.layoutName }}</p>
+            }
+
+            @if (property.plotNumber) {
+              <p><strong>Plot Number:</strong> {{ property.plotNumber }}</p>
+            }
+
+            <hr />
+
+            <h5>Description</h5>
+            <p>{{ property.description }}</p>
+
+            <button class="btn btn-primary w-100 mt-3" (click)="openRequestModal()">
+              Request Details
+            </button>
+          </div>
+          @if (property) {
+            <app-request-details-modal
+              [open]="showRequestModal"
+              [propertyId]="property.id"
+              (closed)="closeRequestModal()"
+            >
+            </app-request-details-modal>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

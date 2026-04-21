@@ -1,0 +1,24 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 8px;
+}
+
+.auth-mark {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--pm-primary);
+  border-radius: 8px;
+  font-weight: 800;
+}

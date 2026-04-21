@@ -1,0 +1,223 @@
+<div class="admin-dashboard">
+  <div class="page-hero d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+    <div>
+      <span class="eyebrow">Admin workspace</span>
+      <h1 class="h2 mb-2">Admin Dashboard</h1>
+      <p class="text-muted mb-0">Overview of agents, properties, and buyer leads.</p>
+    </div>
+
+    <button class="btn btn-outline-primary align-self-start align-self-lg-center" (click)="loadDashboard()">
+      Refresh
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="surface text-center py-5">
+      <div class="spinner-border" role="status"></div>
+      <div class="text-muted mt-3">Loading dashboard...</div>
+    </div>
+  }
+
+  @if (!loading() && errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!loading() && metrics(); as metrics) {
+    <div class="row g-4 mb-4">
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card metric-card">
+          <div class="card-body">
+            <div class="card-label">Agents</div>
+            <div class="card-value">{{ metrics.totalAgents }}</div>
+            <div class="small text-muted">
+              {{ metrics.approvedAgents }} approved · {{ metrics.pendingAgents }} pending
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card metric-card accent-teal">
+          <div class="card-body">
+            <div class="card-label">Properties</div>
+            <div class="card-value">{{ metrics.totalProperties }}</div>
+            <div class="small text-muted">
+              {{ metrics.availableProperties }} available · {{ metrics.pendingProperties }} pending
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card metric-card accent-amber">
+          <div class="card-body">
+            <div class="card-label">Negotiation / Sold</div>
+            <div class="card-value">
+              {{ metrics.underNegotiationProperties }} / {{ metrics.soldProperties }}
+            </div>
+            <div class="small text-muted">Rejected: {{ metrics.rejectedProperties }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card metric-card accent-red">
+          <div class="card-body">
+            <div class="card-label">Leads</div>
+            <div class="card-value">{{ metrics.totalLeads }}</div>
+            <div class="small text-muted">
+              {{ metrics.newLeads }} new · {{ metrics.contactedLeads }} contacted
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (!loading() && metrics(); as metrics) {
+    <div class="row g-4 mb-4">
+      <div class="col-md-6 col-xl-4">
+        <div class="card dashboard-card h-100">
+          <div class="card-body">
+            <h5 class="section-title">Lead Funnel</h5>
+            <div class="metric-row">
+              <span>New</span>
+              <strong>{{ metrics.newLeads }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Contacted</span>
+              <strong>{{ metrics.contactedLeads }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Negotiation</span>
+              <strong>{{ metrics.negotiationLeads }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Closed</span>
+              <strong>{{ metrics.closedLeads }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Lost</span>
+              <strong>{{ metrics.lostLeads }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <div class="card dashboard-card h-100">
+          <div class="card-body">
+            <h5 class="section-title">Property Breakdown</h5>
+            <div class="metric-row">
+              <span>Pending Review</span>
+              <strong>{{ metrics.pendingProperties }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Available</span>
+              <strong>{{ metrics.availableProperties }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Under Negotiation</span>
+              <strong>{{ metrics.underNegotiationProperties }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Sold</span>
+              <strong>{{ metrics.soldProperties }}</strong>
+            </div>
+            <div class="metric-row">
+              <span>Rejected</span>
+              <strong>{{ metrics.rejectedProperties }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-xl-4">
+        <div class="card dashboard-card h-100">
+          <div class="card-body">
+            <h5 class="section-title">Quick Actions</h5>
+            <div class="d-grid gap-2">
+              <a class="btn btn-primary" routerLink="/admin/agents/pending">
+                Review Pending Agents
+              </a>
+              <a class="btn btn-outline-primary" routerLink="/admin/properties/pending">
+                Review Pending Properties
+              </a>
+              <a class="btn btn-outline-primary" routerLink="/admin/leads"> Manage Leads </a>
+              <a class="btn btn-outline-primary" routerLink="/admin/blogs"> Manage Blogs </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (!loading() && recentActivity(); as recentActivity) {
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card dashboard-card h-100">
+          <div class="card-body">
+            <h5 class="section-title">Recent Pending Agents</h5>
+
+            @if (recentActivity.recentPendingAgents.length === 0) {
+              <div class="text-muted">No pending agents.</div>
+            }
+
+            @for (agent of recentActivity.recentPendingAgents; track agent.id) {
+              <div class="activity-item">
+                <div class="fw-semibold">{{ agent.fullName }}</div>
+                <div class="small text-muted">{{ agent.email }}</div>
+                <div class="small text-muted">{{ agent.phone }}</div>
+                <span class="badge bg-warning text-dark mt-2">{{ agent.kycStatus }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card dashboard-card h-100">
+          <div class="card-body">
+            <h5 class="section-title">Recent Pending Properties</h5>
+
+            @if (recentActivity.recentPendingProperties.length === 0) {
+              <div class="text-muted">No pending properties.</div>
+            }
+
+            @for (property of recentActivity.recentPendingProperties; track property.id) {
+              <div class="activity-item">
+                <div class="fw-semibold">{{ property.title }}</div>
+                <div class="small text-muted">{{ property.propertyCode }}</div>
+                <div class="small text-muted">{{ property.district | titlecase }}</div>
+                <span class="badge bg-secondary mt-2">{{ property.verificationStage }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card dashboard-card h-100">
+          <div class="card-body">
+            <h5 class="section-title">Recent Leads</h5>
+
+            @if (recentActivity.recentLeads.length === 0) {
+              <div class="text-muted">No recent leads.</div>
+            }
+
+            @for (lead of recentActivity.recentLeads; track lead.id) {
+              <div class="activity-item">
+                <div class="fw-semibold">{{ lead.buyerName }}</div>
+                <div class="small text-muted">Phone: {{ lead.phone }}</div>
+                <div class="small text-muted">Property ID: {{ lead.propertyId }}</div>
+                <span class="badge bg-info text-dark mt-2">{{ lead.status }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

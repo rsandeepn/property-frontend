@@ -1,0 +1,70 @@
+<div class="property-list-page">
+  <div class="page-hero d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+    <div>
+      <span class="eyebrow">Browse inventory</span>
+      <h1 class="h2 mb-2">Explore Properties</h1>
+      <p class="text-muted mb-0">Filter by district, price, status, and verification stage.</p>
+    </div>
+    <span class="total-pill align-self-start align-self-lg-center">
+      {{ pageData().totalElements }} properties
+    </span>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-3 mb-4">
+      <app-property-filters (search)="onSearch($event)" (reset)="onReset()"> </app-property-filters>
+    </div>
+
+    <div class="col-lg-9">
+      @if (loading()) {
+        <div class="surface text-center py-5">
+          <div class="spinner-border" role="status"></div>
+          <div class="text-muted mt-3">Loading properties...</div>
+        </div>
+      }
+
+      @if (!loading() && errorMessage()) {
+        <div class="alert alert-danger">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      @if (!loading() && !errorMessage() && pageData().content.length === 0) {
+        <div class="surface text-center py-5">
+          <h2 class="h5 mb-2">No properties found</h2>
+          <p class="text-muted mb-0">Try changing filters or resetting the search.</p>
+        </div>
+      }
+
+      @if (!loading() && !errorMessage() && pageData().content.length > 0) {
+        <div class="row g-4">
+          @for (property of pageData().content; track property.id) {
+            <div class="col-md-6 col-xl-4">
+              <app-property-card [property]="property"></app-property-card>
+            </div>
+          }
+        </div>
+
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="pageData().first">
+              <button class="page-link" (click)="goToPage(pageData().page - 1)">Previous</button>
+            </li>
+
+            @for (page of pages(); track page) {
+              <li class="page-item" [class.active]="page === pageData().page">
+                <button class="page-link" (click)="goToPage(page)">
+                  {{ page + 1 }}
+                </button>
+              </li>
+            }
+
+            <li class="page-item" [class.disabled]="pageData().last">
+              <button class="page-link" (click)="goToPage(pageData().page + 1)">Next</button>
+            </li>
+          </ul>
+        </nav>
+      }
+    </div>
+  </div>
+</div>

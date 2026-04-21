@@ -1,0 +1,47 @@
+.table-card {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.property-summary {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.pm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+}
+
+.pm-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 620px);
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  z-index: 1050;
+  overflow: hidden;
+}
+
+.pm-modal-header,
+.pm-modal-footer {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.pm-modal-footer {
+  border-bottom: 0;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pm-modal-body {
+  padding: 1.25rem;
+}

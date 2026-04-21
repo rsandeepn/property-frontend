@@ -1,0 +1,171 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">Pending Properties Review</h2>
+      <p class="text-muted mb-0">Review, verify, and publish submitted listings</p>
+    </div>
+
+    <button class="btn btn-outline-primary" (click)="loadPendingProperties()">Refresh</button>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border" role="status"></div>
+    </div>
+  }
+
+  @if (!loading && errorMessage && !showReviewModal) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!loading && properties.length === 0) {
+    <div class="alert alert-info">No pending properties found.</div>
+  }
+
+  @if (!loading && properties.length > 0) {
+    <div class="card shadow-sm table-card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>District</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Land Size</th>
+              <th>Verification</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (property of properties; track property.id) {
+              <tr>
+                <td>{{ property.id }}</td>
+                <td>
+                  <div class="fw-semibold">{{ property.title }}</div>
+                  <div class="small text-muted">{{ property.propertyCode }}</div>
+                </td>
+                <td>{{ property.district | titlecase }}</td>
+                <td>{{ property.category }}</td>
+                <td>{{ property.price | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+                <td>{{ property.landSize }}</td>
+                <td>
+                  <span class="badge bg-secondary">
+                    {{ property.verificationStage }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge bg-warning text-dark">
+                    {{ property.propertyStatus }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <div class="d-flex justify-content-end gap-2">
+                    <button
+                      class="btn btn-sm btn-success"
+                      (click)="openReviewModal(property, 'APPROVE')"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      (click)="openReviewModal(property, 'REJECT')"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+
+@if (showReviewModal && selectedProperty) {
+  <div class="pm-modal-backdrop" (click)="closeReviewModal()"></div>
+
+  <div class="pm-modal">
+    <div class="pm-modal-header">
+      <h4 class="mb-0">
+        {{ reviewForm.action === 'APPROVE' ? 'Approve Property' : 'Reject Property' }}
+      </h4>
+      <button type="button" class="btn-close" (click)="closeReviewModal()"></button>
+    </div>
+
+    <div class="pm-modal-body">
+      @if (errorMessage) {
+        <div class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <div class="property-summary mb-3">
+        <div><strong>Title:</strong> {{ selectedProperty.title }}</div>
+        <div><strong>Property Code:</strong> {{ selectedProperty.propertyCode }}</div>
+        <div><strong>District:</strong> {{ selectedProperty.district | titlecase }}</div>
+        <div><strong>Survey Number:</strong> {{ selectedProperty.surveyNumber || '-' }}</div>
+        <div><strong>Layout Name:</strong> {{ selectedProperty.layoutName || '-' }}</div>
+        <div><strong>Plot Number:</strong> {{ selectedProperty.plotNumber || '-' }}</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Review Action</label>
+        <select class="form-select" [(ngModel)]="reviewForm.action">
+          <option value="APPROVE">APPROVE</option>
+          <option value="REJECT">REJECT</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Remarks</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          [(ngModel)]="reviewForm.remarks"
+          placeholder="Enter review remarks"
+        >
+        </textarea>
+      </div>
+
+      @if (reviewForm.action === 'APPROVE') {
+        <div class="mb-3">
+          <label class="form-label">Verification Stage</label>
+          <select class="form-select" [(ngModel)]="verificationForm.verificationStage">
+            @for (stage of verificationStages; track stage) {
+              <option [value]="stage">{{ stage }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Property Status</label>
+          <select class="form-select" [(ngModel)]="statusForm.propertyStatus">
+            @for (status of propertyStatuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+
+    <div class="pm-modal-footer">
+      <button class="btn btn-outline-secondary me-2" (click)="closeReviewModal()">Cancel</button>
+      <button class="btn btn-primary" [disabled]="actionLoading" (click)="submitReviewFlow()">
+        {{ actionLoading ? 'Submitting...' : 'Submit' }}
+      </button>
+    </div>
+  </div>
+}

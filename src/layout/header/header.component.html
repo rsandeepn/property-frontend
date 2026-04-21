@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg pm-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <span class="brand-mark">PM</span>
+      <span>PropertyMithra</span>
+    </a>
+
+    <div class="navbar-nav flex-row flex-wrap gap-1 ms-lg-4">
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+      <a class="nav-link" routerLink="/properties" routerLinkActive="active">Properties</a>
+
+      @if (isLoggedIn && role === 'ADMIN') {
+        <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">Admin</a>
+      }
+
+      @if (isLoggedIn && role === 'AGENT') {
+        <a class="nav-link" routerLink="/agent/dashboard" routerLinkActive="active">Agent</a>
+      }
+    </div>
+
+    <div class="ms-auto d-flex align-items-center gap-2">
+      @if (!isLoggedIn) {
+        <a class="btn btn-sm btn-outline-primary" routerLink="/login">Login</a>
+        <a class="btn btn-sm btn-primary" routerLink="/agent/register">Register</a>
+      }
+
+      @if (isLoggedIn) {
+        <span class="user-pill d-none d-md-inline-flex">{{ displayName }} · {{ role }}</span>
+        <button class="btn btn-sm btn-outline-secondary" (click)="logout()">Logout</button>
+      }
+    </div>
+  </div>
+</nav>

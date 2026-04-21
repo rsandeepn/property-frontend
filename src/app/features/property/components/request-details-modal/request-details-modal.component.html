@@ -1,0 +1,79 @@
+@if (isOpen()) {
+  <div class="pm-modal-backdrop" (click)="closeModal()"></div>
+
+  <div class="pm-modal">
+    <div class="pm-modal-header">
+      <h4 class="mb-0">Request Property Details</h4>
+      <button type="button" class="btn-close" (click)="closeModal()"></button>
+    </div>
+
+    <div class="pm-modal-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+
+      @if (successMessage()) {
+        <div class="alert alert-success">{{ successMessage() }}</div>
+      }
+
+      <form [formGroup]="requestForm">
+        <div class="mb-3">
+          <label class="form-label">Buyer Name</label>
+          <input type="text" class="form-control" formControlName="buyerName" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" class="form-control" formControlName="phone" />
+        </div>
+
+        @if (currentStep() >= 2) {
+          <div class="mb-3">
+            <label class="form-label">OTP</label>
+            <input type="text" class="form-control" formControlName="otp" placeholder="Enter OTP" />
+            <div class="form-text">Dev stub OTP is 123456.</div>
+          </div>
+        }
+      </form>
+
+      <div class="step-indicator mb-3">
+        <span [class.active]="currentStep() === 1">1. Send OTP</span>
+        <span [class.active]="currentStep() === 2">2. Verify OTP</span>
+        <span [class.active]="currentStep() === 3">3. Create Lead</span>
+        <span [class.active]="currentStep() === 4">4. Reveal Contact</span>
+      </div>
+
+      @if (revealContactData(); as revealContactData) {
+        <div class="alert alert-info mt-3">
+          <div><strong>Property ID:</strong> {{ revealContactData.propertyId }}</div>
+          <div><strong>Agent ID:</strong> {{ revealContactData.agentId }}</div>
+          <div>{{ revealContactData.message }}</div>
+        </div>
+      }
+    </div>
+
+    <div class="pm-modal-footer">
+      @if (currentStep() === 1) {
+        <button class="btn btn-primary" [disabled]="loading()" (click)="sendOtp()">
+          {{ loading() ? 'Sending...' : 'Send OTP' }}
+        </button>
+      }
+
+      @if (currentStep() === 2) {
+        <button class="btn btn-primary" [disabled]="loading()" (click)="verifyOtp()">
+          {{ loading() ? 'Verifying...' : 'Verify OTP' }}
+        </button>
+      }
+
+      @if (currentStep() === 3) {
+        <button class="btn btn-primary" [disabled]="loading()" (click)="createLead()">
+          {{ loading() ? 'Submitting...' : 'Create Lead' }}
+        </button>
+      }
+
+      @if (currentStep() === 4) {
+        <button class="btn btn-success" (click)="closeModal()">Done</button>
+      }
+    </div>
+  </div>
+}

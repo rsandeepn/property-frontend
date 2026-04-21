@@ -1,0 +1,79 @@
+.page-hero,
+.surface {
+  background: var(--pm-surface);
+  border: 1px solid var(--pm-border);
+  border-radius: 8px;
+  box-shadow: var(--pm-shadow);
+  padding: 1.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: var(--pm-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.dashboard-card {
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.metric-card {
+  border-top: 4px solid #334155;
+}
+
+.accent-teal {
+  border-top-color: var(--pm-primary);
+}
+
+.accent-amber {
+  border-top-color: var(--pm-accent);
+}
+
+.accent-red {
+  border-top-color: #be123c;
+}
+
+.card-label {
+  color: var(--pm-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.card-value {
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.section-title {
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--pm-border);
+}
+
+.metric-row:last-child {
+  border-bottom: 0;
+}
+
+.activity-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--pm-border);
+}
+
+.activity-item:last-child {
+  border-bottom: 0;
+}

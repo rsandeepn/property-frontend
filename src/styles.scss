@@ -1,1 +1,75 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --pm-bg: #f5f7fb;
+  --pm-surface: #ffffff;
+  --pm-border: #dde3ec;
+  --pm-ink: #172033;
+  --pm-muted: #697386;
+  --pm-primary: #0f766e;
+  --pm-primary-dark: #115e59;
+  --pm-accent: #c2410c;
+  --pm-shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--pm-ink);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.1), transparent 32rem),
+    linear-gradient(180deg, #ffffff 0, var(--pm-bg) 20rem);
+}
+
+a {
+  text-decoration: none;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--pm-primary);
+  --bs-btn-border-color: var(--pm-primary);
+  --bs-btn-hover-bg: var(--pm-primary-dark);
+  --bs-btn-hover-border-color: var(--pm-primary-dark);
+  --bs-btn-active-bg: var(--pm-primary-dark);
+  --bs-btn-active-border-color: var(--pm-primary-dark);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pm-primary);
+  --bs-btn-border-color: var(--pm-primary);
+  --bs-btn-hover-bg: var(--pm-primary);
+  --bs-btn-hover-border-color: var(--pm-primary);
+}
+
+.card {
+  border-color: var(--pm-border);
+  border-radius: 8px;
+  box-shadow: var(--pm-shadow);
+}
+
+.form-control,
+.form-select {
+  border-color: var(--pm-border);
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--pm-primary);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+}
+
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
